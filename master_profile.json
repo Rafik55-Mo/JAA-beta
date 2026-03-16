@@ -1,0 +1,79 @@
+{
+  "personal_info": {
+    "first_name": "Mohamed",
+    "last_name": "Awadalla",
+    "phone": "917-436-9873",
+    "email": "Mohamedawadalla75@gmail.com",
+    "location": "Brooklyn, NY",
+    "github": "github.com/Rafik55-Mo",
+    "linkedin": "linkedin.com/in/YOUR-URL-HERE",
+    "portfolio_website": ""
+  },
+  "education": [
+    {
+      "university": "Long Island University - Honors College",
+      "location": "Brooklyn, NY",
+      "degree": "Bachelor of Science in Computer Science",
+      "graduation_date": "May 2026",
+      "honors": "Dean's List, Dean Scholar"
+    }
+  ],
+  "skills": {
+    "data_science_and_analytics": ["Python", "Pandas", "NumPy", "Scikit-learn", "SQL", "Statistical Analysis", "Hypothesis Testing", "Data Visualization", "Matplotlib", "Plotly", "Exploratory Data Analysis"],
+    "machine_learning_and_ai": ["NLP", "Neural Networks", "Character-Level Models", "Time-Series Modeling", "LSTM", "Custom Autograd Implementation"],
+    "data_engineering": ["Feature Engineering", "Text Processing", "Data Cleaning", "OCR", "Tesseract", "AWS Textract", "API Integration"],
+    "infrastructure_and_tools": ["MySQL", "PostgreSQL", "Git", "Data Pipelines"],
+    "soft_skills": ["Technical Communication", "Cross-Functional Collaboration", "Automation Scripting"]
+  },
+  "experience": [
+    {
+      "company": "New York City Emergency Management",
+      "title": "Legal Intern (Development)",
+      "location": "Brooklyn, NY",
+      "start_date": "June 2025",
+      "end_date": "Present",
+      "responsibilities": [
+        "Built data-driven event registration system serving 1,000+ participants, implementing analytics tracking and data pipelines to optimize workflows.",
+        "Designed and executed data-driven evaluation framework to assess 8 competing software platforms, developing quantitative scoring methodology for procurement decisions.",
+        "Designed data models and schema architecture for case management system, enabling downstream analytics and reporting."
+      ]
+    },
+    {
+      "company": "Long Island University - Honors College",
+      "title": "Assistant",
+      "location": "Brooklyn, NY",
+      "start_date": "September 2022",
+      "end_date": "Present",
+      "responsibilities": [
+        "Analyzed engagement metrics and program data for 15+ annual events serving 100+ families, identifying optimization opportunities.",
+        "Leveraged data insights and exploratory analysis to optimize operational planning and resource allocation for 200-student community programs."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Custom Autograd Engine & Character-Level Language Model",
+      "technologies": ["Python", "Jupyter", "Neural Networks"],
+      "description": "Built a reverse-mode automatic differentiation engine from scratch. Developed a character-level language model including tokenizer creation, embedding layers, MLP architecture, and backpropagation."
+    },
+    {
+      "name": "Financial Time-Series Forecasting",
+      "technologies": ["Python", "LSTM", "Sequence Modeling", "Statistical Analysis"],
+      "description": "Developed statistical forecasting model using LSTM architecture for financial market data. Performed feature engineering and hyperparameter optimization to improve model performance."
+    },
+    {
+      "name": "NLP & Unstructured Data Processing Pipeline",
+      "technologies": ["Python", "Pandas", "NumPy", "NLP", "Machine Learning"],
+      "description": "Built production-scale ML classification system processing 16,000+ unstructured legal documents for NYC Emergency Management. Designed hybrid classification approach combining statistical methods and ML models."
+    }
+  ],
+  "qa_defaults": {
+    "are_you_legally_authorized_to_work_in_the_us": "Yes",
+    "will_you_now_or_in_the_future_require_visa_sponsorship": "No",
+    "veteran_status": "I am not a protected veteran",
+    "disability_status": "No, I do not have a disability",
+    "gender": "Male",
+    "race_ethnicity": "White",
+    "desired_salary": "Open to negotiation based on total compensation package"
+  }
+}
