@@ -1,67 +1,77 @@
-# Job Auto-Applier
+# Job Auto-Applier (JAA)
 
-Automated job application flow: scrape a job search page, evaluate fit with AI, fill forms from your profile (and AI for open-ended questions), upload resume, and log applications.
+Automated job application flow: open a job search page, extract listings (AI or selectors), evaluate fit with AI (Zhipu/GLM), fill forms from your profile, upload resume, and log applications to CSV.
+
+**Target:** NYC City Jobs (tech filter). Designed to be adaptable to other boards (e.g. LinkedIn, Indeed) with different URLs and selectors.
+
+---
 
 ## Setup
 
-### 1. Virtual environment
+1. **Virtual environment**  
+   Mac/Linux: `source venv/bin/activate`  
+   Windows: `.\venv\Scripts\activate`
 
-- **Windows:** `.\venv\Scripts\activate`
-- **Mac/Linux:** `source venv/bin/activate`
+2. **Dependencies**
+   ```bash
+   pip install playwright zhipuai python-dotenv pydantic
+   playwright install
+   ```
 
-### 2. Install dependencies
+3. **Environment**  
+   Create a `.env` in the project root with your Zhipu API key:
+   ```
+   ZHIPUAI_API_KEY=your_glm_api_key_here
+   ```
 
-```bash
-pip install playwright zhipuai python-dotenv pydantic
-playwright install
-```
+4. **Profile and resume**
+   - Edit `master_profile.json` (contact, experience, education, Q&A).
+   - Add your resume PDF in the project folder (filename set in `main.py`, e.g. `Mohamed_Awadalla_Resume.pdf`).
 
-### 3. Environment
-
-Create a `.env` in the project root:
-
-```
-ZHIPUAI_API_KEY=your_glm_api_key_here
-```
-
-### 4. Profile and resume
-
-- Edit `master_profile.json` with your name, contact, experience, education, and Q&A (visa, veteran, disability, etc.).
-- Place an ATS-friendly PDF resume in the project folder as `Mohamed_Awadalla's_Resume.pdf`.
-
-## Safety limits (Phase 6)
-
-- The script **stops after 10 successful applications** per run.
-- Random delays (2–5 s before typing, 1–4 s before clicks) are used to mimic human behavior.
-- **Run the script manually once a day** to avoid rate limits and bot detection.
+---
 
 ## Usage
 
-1. Activate the venv, then run:
+```bash
+python main.py
+```
 
-   ```bash
-   python main.py
-   ```
+- Browser runs in **headed** mode by default. After the run, press Enter in the terminal to close it.
+- Job search URLs and max applications per run are set in `main.py` (`JOB_SEARCH_URLS`, `MAX_APPLICATIONS`).
+- Applications are logged to `logs.csv`. Run logs (fit verdicts, reasons, errors) go to `run.log`.
 
-2. The browser runs in **headed** mode by default so you can watch; switch to headless in `browser_engine.launch_browser(headed=False)` when you no longer need to observe.
+---
 
-3. After logging in to your job board once, use `save_session(context)` (e.g. after a manual login in a small script) so cookies are stored in `browser_session_state.json` and you don’t have to log in every run.
+## Project layout
 
-4. Applications are logged to `logs.csv` (columns: `applied_at`, `title`, `company`, `url`).
+| File / folder      | Purpose |
+|--------------------|--------|
+| `main.py`          | Orchestration: load search page → extract jobs → evaluate fit → apply → fill → submit → log. |
+| `ai_logic.py`      | AI: job fit (Yes/No + reason), job listing extraction from HTML, form answers (Zhipu/GLM). |
+| `browser_engine.py`| Playwright browser launch, session save/load. |
+| `master_profile.json` | Your profile data and Q&A defaults. |
+| `logs.csv`         | Log of applied jobs (created when at least one application is submitted). |
+| `run.log`          | Detailed run log (fit verdicts, reasons, errors). |
 
-## Files
+---
 
-| File | Purpose |
-|------|--------|
-| `master_profile.json` | Your demographic data, experience, education, Q&A. |
-| `browser_engine.py` | Playwright launch, session save/load, optional login helper. |
-| `ai_logic.py` | `evaluate_job_fit()` (Yes/No) and `answer_question()` (tailored text). |
-| `main.py` | Orchestration: search URL → scrape → evaluate → apply → fill → submit → log. |
-| `Mohamed_Awadalla's_Resume.pdf` | Your resume (you add this). |
-| `logs.csv` | Log of applied jobs. |
+## Known issue: scraping not working yet
 
-## Customization
+**The scraping/application flow is currently not working end-to-end.**
 
-- **Job search URL:** Set `JOB_SEARCH_URL` in `main.py` (e.g. pre-filtered LinkedIn/Indeed).
-- **Selectors:** Scraping and form selectors in `main.py` and `browser_engine.py` are tuned for generic job boards; adjust for your target site (e.g. LinkedIn, Indeed).
-- **AI models:** In `ai_logic.py`, `MODEL_FAST` is used for fit check, `MODEL_PREMIUM` for open-ended answers; change if your Zhipu account uses different model IDs (e.g. `glm-5`).
+- **Job listing extraction:** For [NYC City Jobs](https://cityjobs.nyc.gov/jobs) (e.g. tech filter `?options=188`), the page structure or selectors don’t reliably produce a list of job URLs. The script may report “No job listings found” or visit pages without successfully applying.
+- **Apply / Submit buttons:** Even when jobs are found and the AI marks them as a fit, the logic that finds and clicks “Apply” and “Submit” on NYC City Jobs often fails (selectors or flow don’t match the live site).
+- **Result:** The app opens the browser and runs through the pipeline, but **no (or very few) applications are actually submitted**. Fit verdicts and reasons are logged in `run.log` for debugging.
+
+Fixing this will require:
+
+1. Inspecting the live NYC City Jobs HTML/JS (and any redirects) to update **job listing selectors** or the **AI extraction** input.
+2. Mapping the real **Apply** and **Submit** flow (buttons/links, modals, multi-step forms) and updating the selectors and steps in `main.py` / `browser_engine.py`.
+
+Until then, treat this repo as **in development** and use the code and logs to adapt the logic to the current site behavior.
+
+---
+
+## License
+
+Use and modify as you like. No warranty.
